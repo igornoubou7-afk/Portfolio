@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Services</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="page-services">
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-avatar">
+        <img src="moim.jpg" alt="Avatar" onerror="this.style.background='#ccc';" />
+      </div>
+      <div class="nav-name">Fozeu<br />Noubou</div>
+    </div>
+
+    <div class="nav-links" style="border-radius: 10px;">
+      <a href="index.html" class="nav-home-icon" title="Accueil">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+        </svg>
+      </a>
+
+      <a href="services.html" class="active">Services</a>
+      <a href="projects.html">Projets</a>
+      <a href="contact.html">Contact</a>
+      <a href="recommendation.html">Recommandations</a>
+    </div>
+
+    <div class="nav-status" style="border-radius: 10px;">
+      <span class="status-dot"></span>
+      Disponible pour travailler
+    </div>
+    <div class="burger" onclick="toggleMenu()">
+      <span style="background-color: rgb(1, 21, 1);"></span>
+      <span style="background-color: rgb(11, 0, 0);"></span>
+      <span style="background-color: rgb(7, 7, 0);"></span>
+    </div>
+  </nav>
+
+  <!-- NUMÉROS DE PAGE -->
+  <div class="page-numbers">
+    <a href="index.html">00</a>
+    <a href="services.html" class="active">01</a>
+    <a href="projects.html">02</a>
+    <a href="contact.html">03</a>
+    <a href="recommendation.html">04</a>
+  </div>
+
+  <!-- CONTENU SERVICES -->
+  <main class="services-main">
+
+    <!-- Flèches navigation -->
+    <div class="srv-nav">
+
+      <div class="srv-arrows-left">
+        <button class="arrow-btn" onclick="prevService()">&#8249;</button>
+        <button class="arrow-btn" onclick="prevService()">&#8249;</button>
+        <button class="arrow-btn" onclick="prevService()">&#8249;</button>
+      </div>
+
+      <div class="srv-arrows-right">
+        <button class="arrow-btn" onclick="nextService()">&#8250;</button>
+        <button class="arrow-btn" onclick="nextService()">&#8250;</button>
+        <button class="arrow-btn" onclick="nextService()">&#8250;</button>
+      </div>
+
+    </div>
+
+    <!-- CARTE SERVICE -->
+    <div id="serviceCard" class="service-card"></div>
+
+    <!-- STACK TECH -->
+    <div class="tech-stack">
+
+      <div class="tech-icon tech-csharp" title="C#">C#</div>
+
+      <div class="tech-icon tech-node" title="Node.js">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="24" fill="#1a1a1a" />
+          <text x="50%" y="58%" text-anchor="middle" fill="#6cc24a" font-size="11" font-family="DM Sans"
+            font-weight="700">node</text>
+        </svg>
+      </div>
+
+      <div class="tech-icon tech-vs" title="Visual Studio">Nest</div>
+      <div class="tech-icon tech-figma" title="Figma">React</div>
+      <div class="tech-icon tech-net" title=".NET">.NET</div>
+      <div class="tech-icon tech-react" title="React">Next</div>
+      <div class="tech-icon tech-supabase" title="Supabase">PHP</div>
+      <div class="tech-icon tech-flutter" title="Flutter">Node</div>
+
+    </div>
+
+<br><br>
+    <footer class="rec-footer">
+      <div class="footer-left">
+        
+        <p class="footer-copy">©2025 Designed By Fozeu Noubou</p>
+      </div>
+      <a href="index.html" class="back-to-top">∧ Back to top ∧ </a>
+    </footer>
+  </main>
+
+  <script>
+    const services = [
+      {
+        title: "Développement et intégration d’API",
+        desc: "Conception et mise en place d’API sécurisées et évolutives pour connecter les applications.\nFonctionnalités :",
+        features: [
+          "Développement d’API REST & GraphQL",
+          "Intégration de services tiers",
+          "Systèmes d’authentification et d’autorisation",
+          "Optimisation des performances des données"
+        ],
+        tags: ["#API", "#REST", "#Node.JS"],
+        img: "https://www.tresfacile.net/wp-content/uploads/2023/07/API-REST-1-830x581.png"
+      },
+
+      {
+        title: "Développement Web Full-Stack",
+        desc: "Création d’applications web complètes, du front-end au back-end avec des technologies modernes.\nFonctionnalités :",
+        features: [
+          "Interfaces avec Next.js & React",
+          "Back-end Node.js / Express",
+          "Bases de données Supabase & PostgreSQL",
+          "Interface responsive et accessible"
+        ],
+        tags: ["#Next.js", "#React", "#Supabase"],
+        img: "https://tse2.mm.bing.net/th/id/OIP.VB9eFwMl-ZYwGv20CYXUnAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
+      },
+
+      {
+        title: "Développement d’applications mobiles",
+        desc: "Création d’applications mobiles multiplateformes avec une excellente expérience utilisateur.\nFonctionnalités :",
+        features: [
+          "Applications React Native & Expo",
+          "Applications Flutter",
+          "Intégration de paiements mobiles",
+          "Notifications push & mode hors ligne"
+        ],
+        tags: ["#ReactNative", "#Flutter", "#Mobile"],
+        img: "https://tse3.mm.bing.net/th/id/OIP.e9kB0lrzur0Gfv4XKH5_NgHaEW?rs=1&pid=ImgDetMain&o=7&rm=3"
+      },
+
+      {
+        title: "Développement de plateformes SaaS",
+        desc: "Conception et lancement de plateformes SaaS multi-utilisateurs prêtes pour la production.\nFonctionnalités :",
+        features: [
+          "Tableaux de bord multi-rôles",
+          "Intégration Stripe / CinetPay",
+          "Fonctionnalités temps réel avec Socket.IO",
+          "Architecture cloud évolutive"
+        ],
+        tags: ["#SaaS", "#Stripe", "#Cloud"],
+        img: "https://tse2.mm.bing.net/th/id/OIP.e-trs4lt76LSvTw2nPRbQAHaD4?rs=1&pid=ImgDetMain&o=7&rm=3"
+      }
+    ];
+
+    let current = 0;
+
+    function render() {
+      const s = services[current];
+
+      document.getElementById("serviceCard").innerHTML = `
+        <div class="srv-left">
+          <h3>${s.title}</h3>
+          <p>${s.desc.replace('\n', '<br/>')}</p>
+          <ul>${s.features.map(f => `<li>${f}</li>`).join('')}</ul>
+          <div class="srv-tags">${s.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        </div>
+
+        <div class="srv-right">
+          ${s.img
+          ? `<img src="${s.img}" alt="${s.title}"/>`
+          : `<div class="srv-img-placeholder"></div>`
+        }
+        </div>
+      `;
+    }
+
+    function nextService() {
+      current = (current + 1) % services.length;
+      render();
+    }
+
+    function prevService() {
+      current = (current - 1 + services.length) % services.length;
+      render();
+    }
+
+    render();
+    function toggleMenu() {
+      document.querySelector(".nav-links").classList.toggle("show");
+    }
+  </script>
+
+</body>
+
+</html>

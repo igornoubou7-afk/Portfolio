@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Contact</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="page-contact">
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-avatar">
+        <img src="moim.jpg" alt="Avatar" onerror="this.style.background='#ccc';" />
+      </div>
+      <div class="nav-name">Fozeu<br />Noubou</div>
+    </div>
+
+    <div class="nav-links" style="border-radius: 10px;">
+      <a href="index.html" class="nav-home-icon" title="Accueil">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+        </svg>
+      </a>
+
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projets</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="recommendation.html">Recommandations</a>
+    </div>
+
+    <div class="nav-status" style="border-radius: 10px;">
+      <span class="status-dot"></span>
+      Disponible pour travailler
+    </div>
+
+    <div class="burger" onclick="toggleMenu()">
+      <span style="background-color: rgb(1, 21, 1);"></span>
+      <span style="background-color: rgb(11, 0, 0);"></span>
+      <span style="background-color: rgb(7, 7, 0);"></span>
+    </div>
+  </nav>
+
+  <!-- NUMÉROS DE PAGE -->
+  <div class="page-numbers">
+    <a href="index.html">00</a>
+    <a href="services.html">01</a>
+    <a href="projects.html">02</a>
+    <a href="contact.html" class="active">03</a>
+    <a href="recommendation.html">04</a>
+  </div>
+
+  <!-- CONTENU CONTACT -->
+  <main class="contact-main">
+
+    <div class="contact-card">
+
+      <!-- Éléments décoratifs -->
+      <div class="deco-circle dc-1"></div>
+      <div class="deco-circle dc-2"></div>
+
+      <div class="deco-dots">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="deco-stripes"></div>
+
+
+
+      <!-- Texte -->
+      <p class="contact-sub">
+        Construisons quelque chose d’incroyable ensemble ! Que tu aies une idée de projet,
+        une collaboration en tête, ou simplement envie de dire bonjour — je serai ravi d’échanger avec toi.
+        N’hésite pas à me contacter, je répondrai le plus vite possible.
+      </p>
+
+      <!-- Email -->
+      <div class="contact-email">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="M2 7l10 7 10-7" />
+        </svg>
+
+        igornoubou7@gmail.com
+      </div>
+
+      <!-- CV -->
+      <a href="cv.pdf" download class="btn-outline-white">
+        Télécharger le CV
+      </a>
+
+      <!-- Indication formulaire -->
+      <p class="form-hint">
+        Si tu as une idée, on peut en discuter et créer quelque chose ensemble…
+      </p>
+
+      <!-- FORMULAIRE -->
+      <div class="contact-form">
+
+        <div class="form-row-2">
+          <input class="form-input dark" type="text" id="cName" placeholder="Nom" />
+          <input class="form-input dark" type="email" id="cEmail" placeholder="Email" />
+        </div>
+
+        <textarea class="form-textarea dark" id="cMsg" placeholder="J’ai une idée !"></textarea>
+
+        <!-- décor -->
+        <div class="form-dots-row">
+          <span class="form-dot"></span>
+          <span class="form-dot"></span>
+          <span class="form-dot"></span>
+          <span class="form-dot"></span>
+          <span class="form-dot"></span>
+        </div>
+
+        <button class="btn-send-dark" onclick="sendContact()">
+          Envoyer
+        </button>
+      </div>
+
+    </div>
+    <br><br>
+
+  <footer class="rec-footer">
+    <div class="footer-left">
+      <h3 class="footer-chat">Chat with me 💬</h3>
+      <p class="footer-copy">©2025 Designed By Fozeu Noubou</p>
+    </div>
+    <a href="index.html" class="back-to-top">∧ Back to top ∧ </a>
+  </footer>
+
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector(".nav-links").classList.toggle("show");
+    }
+
+    emailjs.init("_ulxmJxc0ekuXMmtt");
+
+    function sendContact() {
+
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const msg = document.getElementById('cMsg').value.trim();
+
+      if (!name || !email || !msg) {
+        alert('Veuillez remplir tous les champs.');
+        return;
+      }
+
+      const templateParams = {
+        name: name,
+        email: email,
+        message: msg
+      };
+
+      emailjs.send(
+        "service_8wcb1iy",
+        "template_oqsah1n",
+        templateParams
+      )
+        .then(function () {
+
+          alert('Message envoyé avec succès ! ✓');
+
+          document.getElementById('cName').value = '';
+          document.getElementById('cEmail').value = '';
+          document.getElementById('cMsg').value = '';
+
+        }, function (error) {
+
+          console.log(error);
+          alert('Erreur lors de l’envoi.');
+
+        });
+    }
+
+  </script>
+
+</body>
+
+</html>
